@@ -76,6 +76,8 @@ export const paystackWebhook = async (req, res) => {
     return res.status(401).json({ message: 'Invalid signature' });
   }
 
+    console.log(`Paystack webhook received: ${req.body?.event}`);
+
   try {
     const event = req.body;
     if (event.event === 'charge.success') {
