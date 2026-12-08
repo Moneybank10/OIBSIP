@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider } from './AuthContext.jsx';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
 import Layout from './components/Layout.jsx';
+import AdminLayout from './components/AdminLayout.jsx';
 import Register from './pages/Register.jsx';
 import Login from './pages/Login.jsx';
 import VerifyEmail from './pages/VerifyEmail.jsx';
@@ -12,7 +13,8 @@ import Home from './pages/Home.jsx';
 import BuildPizza from './pages/BuildPizza.jsx';
 import OrderSummary from './pages/OrderSummary.jsx';
 import PaymentCallback from './pages/PaymentCallback.jsx';
-import AdminHome from './pages/AdminHome.jsx';
+import AdminOrders from './pages/AdminOrders.jsx';
+import AdminInventory from './pages/AdminInventory.jsx';
 
 export default function App() {
   return (
@@ -33,7 +35,10 @@ export default function App() {
             <Route path="/payment/callback" element={<PaymentCallback />} />
           </Route>
 
-          <Route path="/admin" element={<ProtectedRoute role="admin"><AdminHome /></ProtectedRoute>} />
+          <Route element={<ProtectedRoute role="admin"><AdminLayout /></ProtectedRoute>}>
+            <Route path="/admin" element={<AdminOrders />} />
+            <Route path="/admin/inventory" element={<AdminInventory />} />
+          </Route>
 
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

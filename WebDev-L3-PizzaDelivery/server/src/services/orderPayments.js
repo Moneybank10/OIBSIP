@@ -3,11 +3,10 @@ import Ingredient from '../models/Ingredient.js';
 
 const decrementStock = async (order) => {
   const { base, sauce, cheese, vegetables } = order.selection;
-  const ingredientIds = [base, sauce, cheese, ...vegetables];
+  const filter = { _id: { $in: [base, sauce, cheese, ...vegetables] } };
 
-  await Ingredient.updateMany({ _id: { $in: ingredientIds } }, [
-    { $set: { stock: { $max: [0, { $subtract: ['$stock', order.quantity] }] } } },
-  ]);
+  await Ingredient.updateMany(filter, { $inc: { stock: -order.quantity } });
+  await Ingredient.updateMany({ ...filter, stock: { $lt: 0 } }, { $set: { stock: 0 } });
 };
 
 export const settleOrderPayment = async (transaction) => {
