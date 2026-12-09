@@ -8,7 +8,7 @@ Pizza Palace is a full-stack ordering platform with separate customer and admin 
 |---|---|
 | **Live app** | https://pizza-palace1.vercel.app |
 | **API health check** | https://oibsip-xkt1.onrender.com/api/health |
-| **Demo video** | LINKEDIN-POST-URL |
+| **Demo video** | https://lnkd.in/p/dCaydbDY |
 | **Author** | TAOFEEK OLAWALE FOLORUNSO ([GitHub](https://github.com/Moneybank10), [LinkedIn]https://www.linkedin.com/in/taofeek-folorunso-3aa98835b) |
 
 > **Note:** The free Render server sleeps when unused, so the first request can take up to a minute. Please be patient while it wakes up.
